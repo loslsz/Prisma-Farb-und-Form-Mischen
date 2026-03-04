@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisma – Das Chromatik-Orakel</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <style>
+        body { margin: 0; background: #0f172a; color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; display: flex; }
+        
+        #sidebar { 
+            width: 320px; 
+            background: #1e293b; 
+            padding: 25px; 
+            box-shadow: 4px 0 15px rgba(0,0,0,0.5); 
+            z-index: 10; 
+            display: flex; 
+            flex-direction: column;
+            border-right: 1px solid #334155;
+        }
+
+        h1 { color: #c084fc; font-size: 1.8rem; margin-bottom: 5px; text-shadow: 0 0 10px rgba(192, 132, 252, 0.3); }
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 25px; }
+
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 8px; 
+            border: none; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: transform 0.1s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #genBtn { background: #c084fc; color: #0f172a; font-size: 1rem; }
+        #saveBtn { background: #10b981; color: white; }
+        
+        button:hover { opacity: 0.9; }
+        button:active { transform: scale(0.98); }
+
+        #canvas-container { flex: 1; display: flex; justify-content: center; align-items: center; background: #020617; }
+        
+        .info-box {
+            margin-top: auto;
+            background: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #c084fc;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h1>Prisma 🔮</h1>
+    <p>Das Chromatik-Orakel</p>
+    
+    <button id="genBtn" onclick="generateArt()">✨ Neues Kunstwerk</button>
+    <button id="saveBtn" onclick="downloadArt()">💾 Bild speichern</button>
+
+    <div class="info-box" id="statBox">
+        // Warte auf Initialisierung...
+    </div>
+</div>
+
+<div id="canvas-container">
+    <div id="p5-holder"></div>
+</div>
+
+<script>
+    function setup() {
+        let canvas = createCanvas(windowWidth - 320, windowHeight);
+        canvas.parent('p5-holder');
+        noLoop(); 
+        generateArt(); 
+    }
+
+    function generateArt() {
+        background(random(5, 15)); 
+        
+        const shapesCount = floor(random(30, 100)); 
+        const currentStyle = "Mix"; 
+        
+        for (let i = 0; i < shapesCount; i++) {
+            fill(random(255), random(255), random(255), random(100, 200));
+            stroke(255, 50);
+            
+            let x = random(width);
+            let y = random(height);
+            let size = random(20, 150);
+            
+            let shapeType = random(["c", "r", "l"]);
+
+            if (shapeType === "c") {
+                ellipse(x, y, size);
+            } else if (shapeType === "r") {
+                rect(x, y, size, size, random(10)); 
+            } else if (shapeType === "l") {
+                strokeWeight(random(1, 5));
+                line(x, y, x + random(-100, 100), y + random(-100, 100));
+            }
+        }
+
+        document.getElementById('statBox').innerText = 
+            `// Prisma-Status:\nFormen: ${shapesCount}\nStil: ${currentStyle}\nCode: #${floor(random(9999))}`;
+        
+        redraw();
+    }
+
+    function downloadArt() {
+        saveCanvas('Prisma_Kunstwerk', 'png');
+    }
+
+    function windowResized() {
+        resizeCanvas(windowWidth - 320, windowHeight);
+        generateArt();
+    }
+</script>
+
+</body>
+</html>
